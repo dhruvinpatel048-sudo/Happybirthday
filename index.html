@@ -1,0 +1,342 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#ff2d55">
+<title>Happy Birthday — Premium Heart Animation</title>
+<link rel="preload" href="poem.html" as="document">
+
+<style>
+:root {
+  --bg: #0b0b12;
+  --heart-red: #ff2d55;
+  --heart-dark: #c2183b;
+  --glow: rgba(255,45,85,0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(circle at 10% 10%, #111218 0%, var(--bg) 45%);
+  overflow-x: hidden;
+  color: white;
+  scroll-behavior: smooth;
+  transition: opacity 0.8s ease;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button, a {
+  touch-action: manipulation;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px 15px 100px;
+  width: 100%;
+  animation: fadeIn 1.2s ease forwards;
+  position: relative;
+}
+
+/* Background sparkles */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.8); }
+}
+
+.heart-wrap {
+  width: min(80vmin, 620px);
+  height: min(80vmin, 620px);
+  display: grid;
+  place-items: center;
+  position: relative;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.65));
+}
+
+.glow {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, var(--glow), transparent 45%);
+  z-index: 0;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.08); }
+  30% { transform: scale(1.13); }
+  45% { transform: scale(1.05); }
+  60%,100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.heart-svg {
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  transform-origin: center;
+  animation: heartbeat 1.3s cubic-bezier(.28,.84,.49,1.13) infinite;
+}
+
+.heart-text {
+  position: absolute;
+  z-index: 3;
+  text-align: center;
+  width: 58%;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.heart-text h1 {
+  font-size: clamp(18px, 3.6vmin, 34px);
+  line-height: 1.08;
+  font-weight: 700;
+  color: white;
+  text-shadow:
+    0 2px 0 rgba(0,0,0,0.35),
+    0 5px 18px rgba(198,24,59,0.35);
+  opacity: 0;
+  animation: textIn 1s ease forwards 0.8s;
+}
+
+.decor-bottom {
+  margin-top: 14px;
+  font-size: clamp(10px, 1.4vmin, 16px);
+  letter-spacing: 4px;
+  opacity: 0;
+  animation: textIn 1s ease forwards 1.2s;
+}
+
+@keyframes textIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.particle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.caption {
+  margin-top: 25px;
+  opacity: 0.8;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.next-btn {
+  margin-top: 28px;
+  padding: 14px 36px;
+  background: linear-gradient(135deg,#ff2d55,#ff4f7a);
+  color: white;
+  font-size: clamp(18px, 4vw, 20px);
+  font-weight: bold;
+  border-radius: 40px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(255,45,85,0.35);
+  transition: 0.3s;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 2s;
+}
+
+.next-btn:hover,
+.next-btn:active {
+  transform: scale(1.05);
+  background: linear-gradient(135deg,#ff466e,#ff2d55);
+}
+
+@media (max-width: 600px) {
+  .heart-wrap {
+    width: min(90vmin, 500px);
+    height: min(90vmin, 500px);
+  }
+
+  .heart-text {
+    width: 64%;
+    top: 55%;
+  }
+
+  .heart-text h1 {
+    font-size: clamp(16px, 4.5vmin, 28px);
+  }
+}
+
+@media (max-width: 400px) {
+  .heart-text h1 {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stage">
+
+  <!-- Sparkles -->
+  <div id="sparkles"></div>
+
+  <div class="heart-wrap">
+    <div class="glow"></div>
+
+    <svg class="heart-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#ff5577"/>
+          <stop offset="55%" stop-color="#ff2d55"/>
+          <stop offset="100%" stop-color="#d61f4a"/>
+        </linearGradient>
+      </defs>
+
+      <g transform="translate(0,6)">
+        <path d="M100 170 C70 150 22 112 22 70 C22 44 44 26 66 34 C82 40 92 56 100 74 C108 56 118 40 134 34 C156 26 178 44 178 70 C178 112 130 150 100 170 Z"
+          fill="url(#g1)"
+          stroke="#c92b4b"
+          stroke-width="1.6"/>
+      </g>
+    </svg>
+
+    <div class="heart-text">
+      <h1>
+        Happy Birthday<br>
+        to the most<br>
+        wonderful<br>
+        person!💫
+      </h1>
+      <div class="decor-bottom">— ♥ —</div>
+    </div>
+  </div>
+
+  <div class="caption">
+    Made with ♥ — A special birthday surprise
+  </div>
+
+  <a href="poem.html" class="next-btn" aria-label="Go to next birthday page">Next ➝</a>
+</div>
+
+<script>
+/* Start music on first interaction */
+window.addEventListener("click", () => {
+  document.getElementById("bgMusic").play().catch(() => {});
+}, { once: true });
+
+/* Smooth Page Transition */
+document.querySelector('.next-btn').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.body.style.opacity = '0';
+  setTimeout(() => {
+    window.location.href = this.href;
+  }, 700);
+});
+
+/* Particle Hearts */
+(function createParticles() {
+  const wrap = document.querySelector('.heart-wrap');
+  const colors = ['#ff6b88', '#ff2d55', '#ff8aa0', '#ff466e'];
+  const max = window.innerWidth < 600 ? 8 : 14;
+
+  function makeHeart() {
+    const el = document.createElement('div');
+    el.className = 'particle';
+
+    el.style.left = (40 + Math.random() * 120) + 'px';
+    el.style.top = (110 + Math.random() * 40) + 'px';
+
+    const size = 10 + Math.random() * 18;
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.borderRadius = '50% 50% 50% 50% / 60% 60% 40% 40%';
+
+    wrap.appendChild(el);
+
+    const rise = 80 + Math.random() * 160;
+    const drift = Math.random() * 120 - 60;
+    const time = 3000 + Math.random() * 2400;
+
+    el.animate([
+      { transform: 'translate(-50%, -50%)', opacity: 0.9 },
+      { transform: `translate(${drift}px, -${rise}px)`, opacity: 0 }
+    ], {
+      duration: time,
+      easing: 'cubic-bezier(.2,.8,.3,1)',
+      fill: 'forwards'
+    });
+
+    setTimeout(() => el.remove(), time + 100);
+  }
+
+  function animate() {
+    if (document.querySelectorAll('.particle').length < max && Math.random() > 0.3) {
+      makeHeart();
+    }
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+})();
+
+/* Sparkles */
+(function createSparkles() {
+  const container = document.getElementById('sparkles');
+  for (let i = 0; i < 25; i++) {
+    const star = document.createElement('div');
+    star.className = 'sparkle';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    container.appendChild(star);
+  }
+})();
+</script>
+
+</body>
+</html>

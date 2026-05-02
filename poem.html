@@ -1,0 +1,273 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#ff2d55">
+  <title>Poem for Yukti</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #ff2d55, #ff6b88);
+      color: white;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Start Screen */
+    #startScreen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff2d55, #ff6b88);
+      z-index: 999;
+      text-align: center;
+      padding: 20px;
+      transition: opacity 0.8s ease;
+    }
+
+    .smooth-message {
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      line-height: 1.5;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeSmooth 2s ease forwards;
+    }
+
+    .smooth-message span {
+      display: block;
+      margin-top: 15px;
+      font-size: 0.55em;
+      font-weight: normal;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSmooth 2s ease forwards;
+      animation-delay: 1.2s;
+    }
+
+    #startBtn {
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff2d55;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSmooth 2s ease forwards;
+      animation-delay: 2.5s;
+      min-width: 160px;
+    }
+
+    #startBtn:hover,
+    #startBtn:active {
+      transform: scale(1.06);
+      background: #ffe6ec;
+    }
+
+    /* Main Content */
+    #mainContent {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      padding: 30px 15px 50px;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin-bottom: 30px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1.6s ease forwards;
+    }
+
+    .poem {
+      width: 100%;
+      max-width: 700px;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      line-height: 1.9;
+      padding: 25px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .poem p {
+      margin: 14px 0;
+      opacity: 0;
+      transform: translateY(25px);
+      animation: fadeUp 1.4s ease forwards;
+    }
+
+    .poem p:nth-child(1) { animation-delay: 1s; }
+    .poem p:nth-child(2) { animation-delay: 2s; }
+    .poem p:nth-child(3) { animation-delay: 3s; }
+    .poem p:nth-child(4) { animation-delay: 4s; }
+    .poem p:nth-child(5) { animation-delay: 5s; }
+    .poem p:nth-child(6) { animation-delay: 6s; }
+    .poem p:nth-child(7) { animation-delay: 7s; }
+
+    .next-btn {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 14px 28px;
+      background: white;
+      color: #ff2d55;
+      font-weight: bold;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1.6s ease forwards 8s;
+    }
+
+    .next-btn:hover,
+    .next-btn:active {
+      background: #ffe6ec;
+      transform: scale(1.06);
+    }
+
+    @keyframes fadeSmooth {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .poem {
+        padding: 18px;
+        line-height: 1.7;
+      }
+
+      #startBtn,
+      .next-btn {
+        width: auto;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Start Screen -->
+  <div id="startScreen">
+    <h2 class="smooth-message">
+      💫 Something Beautiful Has Been Made Just for Today 🎁
+      <span>
+        I tried my best to make you happy 💖<br>
+        I hope I can bring a small smile to your beautiful face 😊✨
+      </span>
+    </h2>
+
+    <button id="startBtn" onclick="startExperience()">Continue ➝</button>
+  </div>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="poem.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <!-- Main Content -->
+  <div id="mainContent">
+    <div class="container">
+      <h1>Happy Birthday, Yukti 💖</h1>
+
+      <div class="poem">
+        <p>You are a truly wonderful friend! 💖✨</p>
+        <p>Your smile brings joy, your kindness inspires, 😊🌻</p>
+        <p>And your friendship is a gift I treasure every day. 🎁💝</p>
+        <p>May your life be filled with endless happiness, 🌈🕊️</p>
+        <p>Beautiful moments, and dreams that come true. 🌠🦋</p>
+        <p>Stay amazing, stay blessed, and keep shining bright. ✨🌟</p>
+        <p>Wishing you a day as special as you are! 🎉🥳</p>
+      </div>
+
+      <a href="letter.html" class="next-btn">Next ➝</a>
+    </div>
+  </div>
+
+  <script>
+    function startExperience() {
+      const music = document.getElementById("bgMusic");
+      const startScreen = document.getElementById("startScreen");
+      const mainContent = document.getElementById("mainContent");
+
+      music.play().catch(error => {
+        console.log("Audio playback blocked:", error);
+      });
+
+      startScreen.style.opacity = "0";
+
+      setTimeout(() => {
+        startScreen.style.display = "none";
+        mainContent.style.display = "block";
+        window.scrollTo(0, 0);
+        document.body.style.overflowY = "auto";
+      }, 800);
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
